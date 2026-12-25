@@ -1,6 +1,6 @@
-# NOVA Desktop Releases
+# NOVA Local Releases
 
-This repository hosts **official Public-channel NOVA Desktop releases only**.
+This repository hosts **official Public-channel NOVA Local releases only**.
 
 - Source code and CI: [PIWK0-bip/NovaBuddy](https://github.com/PIWK0-bip/NovaBuddy)
 - Public release assets: GitHub Releases in this repository
@@ -10,7 +10,7 @@ This repository hosts **official Public-channel NOVA Desktop releases only**.
 
 Each signed Public release draft contains:
 
-- `NOVA-Desktop-Public-win-x64.zip` — self-contained Windows x64 package
+- `NOVA-Local-Public-win-x64.zip` — Windows x64 companion package containing the NOVA Local executable and required local backend files
 - `release-manifest.json` — version, channel, platform, asset name, SHA-256, byte length, source commit, signing algorithm and key identifier
 - `release-manifest.sig` — detached RSA-PSS/SHA-256 signature envelope
 
@@ -18,7 +18,7 @@ The detached signature is calculated over the exact UTF-8 bytes of `release-mani
 
 ## Publication policy
 
-CI creates **draft releases only**. The manifest uses `signatureStatus: signed-draft`, which the desktop verifier explicitly rejects for installation. A signed draft is not an update feed and is not available to ordinary users. Promotion must produce a new manifest with `signatureStatus: published` and a fresh detached signature over those exact new manifest bytes; simply toggling the GitHub draft flag is insufficient. Do not publish a draft until the desktop client contains a tested trusted-key verifier and safe updater.
+CI creates **draft releases only**. The manifest uses `signatureStatus: signed-draft`, which the client verifier explicitly rejects for installation. A signed draft is not an update feed and is not available to ordinary users. Promotion must produce a new manifest with `signatureStatus: published` and a fresh detached signature over those exact new manifest bytes; simply toggling the GitHub draft flag is insufficient. Do not publish a draft until the local companion contains a tested trusted-key verifier and safe updater.
 
 The updater must fail closed: reject unknown key IDs, invalid signatures, unsupported schema versions, non-Public channels, unexpected asset names, invalid version transitions, mismatched package hashes, and mismatched package sizes.
 
@@ -32,4 +32,4 @@ The signing key must be backed up securely and rotated only through a planned cl
 
 ## Current status
 
-Public packages can be built and their manifests signed in CI once the required secrets are configured. The desktop trusted-key verifier, automatic download/installation, restart, rollback, and release promotion are still pending. Until those stages pass tests, every release remains a draft.
+Public packages can be built and their manifests signed in CI once the required secrets are configured. The NOVA Local trusted-key verifier, automatic download/installation, restart, rollback, and release promotion are still pending. Until those stages pass tests, every release remains a draft.
