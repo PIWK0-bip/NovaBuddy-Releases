@@ -18,7 +18,7 @@ The detached signature is calculated over the exact UTF-8 bytes of `release-mani
 
 ## Publication policy
 
-CI creates **draft releases only**. A signed draft is not an update feed and is not available to ordinary users. Do not publish a draft until the desktop client contains a tested trusted-key verifier and safe updater.
+CI creates **draft releases only**. The manifest uses `signatureStatus: signed-draft`, which the desktop verifier explicitly rejects for installation. A signed draft is not an update feed and is not available to ordinary users. Promotion must produce a new manifest with `signatureStatus: published` and a fresh detached signature over those exact new manifest bytes; simply toggling the GitHub draft flag is insufficient. Do not publish a draft until the desktop client contains a tested trusted-key verifier and safe updater.
 
 The updater must fail closed: reject unknown key IDs, invalid signatures, unsupported schema versions, non-Public channels, unexpected asset names, invalid version transitions, mismatched package hashes, and mismatched package sizes.
 
