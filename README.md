@@ -8,18 +8,28 @@ This repository hosts **official Public-channel NOVA Desktop releases only**.
 
 ## Release assets
 
-A Public release is expected to contain:
+Each signed Public release draft contains:
 
 - `NOVA-Desktop-Public-win-x64.zip` — self-contained Windows x64 package
-- `release-manifest.json` — version, channel, runtime, asset name, SHA-256 and publication metadata
-- `release-manifest.sig` — detached signature, required before a release can be promoted from draft to public
+- `release-manifest.json` — version, channel, platform, asset name, SHA-256, byte length, source commit, signing algorithm and key identifier
+- `release-manifest.sig` — detached RSA-PSS/SHA-256 signature envelope
 
-The updater must fail closed: it must not install a release if the manifest signature, channel, version policy, or package hash cannot be verified.
+The detached signature is calculated over the exact UTF-8 bytes of `release-manifest.json` without a byte-order mark. The signature envelope identifies the algorithm and SHA-256 fingerprint of the SubjectPublicKeyInfo used for signing. Clients must pin an independently distributed trusted public key and verify the signature before trusting any manifest field. The package SHA-256 and exact byte length must then be checked before installation.
 
 ## Publication policy
 
-CI initially creates **draft releases** only. A draft is not an update feed and is not available to ordinary users. Publishing it requires successful signing and verification checks. Never upload Insider packages, private keys, account tokens, or staff grants to this repository.
+CI creates **draft releases only**. A signed draft is not an update feed and is not available to ordinary users. Do not publish a draft until the desktop client contains a tested trusted-key verifier and safe updater.
+
+The updater must fail closed: reject unknown key IDs, invalid signatures, unsupported schema versions, non-Public channels, unexpected asset names, invalid version transitions, mismatched package hashes, and mismatched package sizes.
+
+Never upload Insider packages, private keys, account tokens, or staff grants to this repository.
+
+## Signing key custody
+
+The RSA private key is supplied to source-repository CI only through the `NOVA_PUBLIC_RELEASE_SIGNING_PRIVATE_KEY` Actions secret. The release repository must never contain the private key. The matching public key must be pinned in the client through a reviewed source change before any release is promoted.
+
+The signing key must be backed up securely and rotated only through a planned client trust-key transition. Never paste the private key into chat, source code, workflow logs, or this repository.
 
 ## Current status
 
-The repository is the dedicated Public distribution target. Automatic updater installation, signed manifests, and promotion from draft to published release are separate implementation stages and must be completed before enabling automatic updates.
+Public packages can be built and their manifests signed in CI once the required secrets are configured. The desktop trusted-key verifier, automatic download/installation, restart, rollback, and release promotion are still pending. Until those stages pass tests, every release remains a draft.
