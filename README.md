@@ -10,12 +10,12 @@ This repository hosts **official Public-channel NOVA Local releases only**.
 
 Each signed Public release draft contains:
 
-- `NOVA-Local-Public-win-x64.zip` — Windows x64 companion package containing the NOVA Local executable and required local backend files
-- `release-manifest.json` — version, channel, platform, asset name, SHA-256, byte length, source commit, signing algorithm and key identifier
-- `release-manifest.sig` — detached RSA-PSS/SHA-256 signature envelope
-- `NOVA.Update.Helper.exe` — separately built Public update helper
-- `helper-manifest.json` — exact helper version, platform, byte length, SHA-256, algorithm and key identifier
-- `helper-manifest.sig` — detached RSA-PSS/SHA-256 signature over the exact UTF-8 helper descriptor bytes
+- `NOVA-Local-Public-win-x64.zip` - Windows x64 companion package containing the NOVA Local executable and required local backend files
+- `release-manifest.json` - version, channel, platform, asset name, SHA-256, byte length, source commit, signing algorithm and key identifier
+- `release-manifest.sig` - detached RSA-PSS/SHA-256 signature envelope
+- `NOVA.Update.Helper.exe` - separately built Public update helper
+- `helper-manifest.json` - exact helper version, platform, byte length, SHA-256, algorithm and key identifier
+- `helper-manifest.sig` - detached RSA-PSS/SHA-256 signature over the exact UTF-8 helper descriptor bytes
 
 The detached signature is calculated over the exact UTF-8 bytes of `release-manifest.json` without a byte-order mark. The signature envelope identifies the algorithm and SHA-256 fingerprint of the SubjectPublicKeyInfo used for signing. Clients must pin an independently distributed trusted public key and verify the signature before trusting any manifest field. The package SHA-256 and exact byte length must then be checked before installation.
 
